@@ -1,0 +1,923 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>장안고 RIASEC 직업성향 검사</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Pretendard (더 부드러운 한국어 글꼴) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Pretendard", sans-serif;
+    }
+
+    /* 배경을 더 부드럽고 분위기 있게 바꿈 */
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px 32px;
+    }
+
+    /* 카드 스타일 리뉴얼: 부드러운 파스텔 라인 + 은은한 그라데이션 */
+    .card {
+      background: linear-gradient(145deg, #ffffff 0%, #f6f7ff 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(118, 132, 255, 0.25);
+      padding: 22px 18px 18px;
+      box-shadow: 0 18px 40px rgba(30, 41, 59, 0.10);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 텍스트 헤더 (로고 없이) */
+    .header-text-only {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .school-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: 0.02em;
+    }
+
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-top: 4px;
+    }
+
+    .subtitle {
+      margin: 4px 0 14px;
+      color: #475569;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* 유형 배지 디자인 업그레이드 */
+    .type-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      font-size: 0.75rem;
+    }
+
+    .badge span {
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    /* 정보 박스 */
+    .info-box {
+      background: #f0f7ff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #374151;
+      margin-bottom: 14px;
+      border: 1px solid #dbeafe;
+      line-height: 1.4;
+    }
+
+    /* 진행바 */
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-inner {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #4f46e5);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 문항 영역 */
+    .question-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 4px 12px;
+    }
+
+    .question-type {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+
+    .question-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* 점수 선택 버튼 */
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scale-option {
+      flex: 1;
+    }
+
+    .scale-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .scale-option input[type="radio"] {
+      accent-color: #6366f1;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+
+    .scale-desc {
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* 버튼 영역 */
+    .bottom-bar {
+      margin-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+
+    .buttons-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-primary {
+      flex: 2;
+      background: #6366f1;
+      color: #ffffff;
+    }
+
+    .btn-result {
+      width: 100%;
+      background: #10b981;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    /* 결과 스타일 */
+    .result {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>장안고 RIASEC 직업성향 검사</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #eef2ff;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 텍스트 헤더 (로고 제거 버전) */
+    .header-text-only {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .school-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .page-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .subtitle {
+      margin: 4px 0 10px;
+      color: #4b5563;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .type-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      font-size: 0.7rem;
+    }
+
+    .badge span {
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      color: #1f2933;
+      margin-bottom: 12px;
+      border: 1px solid #bfdbfe;
+      line-height: 1.4;
+    }
+
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: #4b5563;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-inner {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #4f46e5);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 4px 12px;
+    }
+
+    .question-type {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .question-text {
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .scale-option {
+      flex: 1;
+    }
+
+    .scale-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .scale-option input[type="radio"] {
+      accent-color: #2563eb;
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .scale-desc {
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .bottom-bar {
+      margin-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 8px;
+    }
+
+    .buttons-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-primary {
+      flex: 2;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-result {
+      width: 100%;
+      background: #10b981;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .status-text {
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .status-text.done {
+      color: #047857;
+      font-weight: 500;
+    }
+
+    .warning {
+      color: #b91c1c;
+      font-size: 0.75rem;
+      margin-top: 6px;
+      min-height: 14px;
+    }
+
+    .result {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 0.85rem;
+    }
+
+    .result-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .score-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .score-item {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 6px 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .bar-wrap {
+      margin-top: 3px;
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-inner {
+      height: 100%;
+      background: #2563eb;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    footer {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+
+      <!-- 상단: 텍스트만 -->
+      <div class="header-text-only">
+        <div class="school-name">JANGAN HIGH SCHOOL</div>
+        <div class="page-title">RIASEC 직업성향 검사</div>
+      </div>
+
+      <p class="subtitle">
+        장안고 학생 여러분의 진로 탐색을 위한 간단한 검사입니다.<br />
+        각 문장을 읽고 <strong>1~5점</strong> 중 하나를 골라 주세요.
+      </p>
+
+      <div class="type-legend">
+        <span class="badge"><span>R</span> 현실형</span>
+        <span class="badge"><span>I</span> 탐구형</span>
+        <span class="badge"><span>A</span> 예술형</span>
+        <span class="badge"><span>S</span> 사회형</span>
+        <span class="badge"><span>E</span> 진취형</span>
+        <span class="badge"><span>C</span> 관습형</span>
+      </div>
+
+      <div class="info-box">
+        이 검사는 Holland RIASEC 이론을 참고한
+        <strong>비공식 자가진단</strong>입니다. 결과는 참고용으로 활용하고,
+        중요한 진로·전공 선택은 담임 선생님·진로 상담 선생님과 함께
+        상의해 주세요.
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressLabel">1 / 30</span>
+          <span id="typeLabel"></span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressInner" class="progress-inner"></div>
+        </div>
+      </div>
+    
+      <!-- 한 문항 표시 영역 -->
+      <div class="question-area">
+        <div id="questionType" class="question-type"></div>
+        <div id="questionTitle" class="question-title"></div>
+        <div id="questionText" class="question-text"></div>
+
+        <div id="scaleRow" class="scale-row"></div>
+        <div class="scale-desc">
+          1: 전혀 아니다 · 2: 그렇지 않은 편 · 3: 보통 · 4: 그런 편 · 5: 매우 그렇다
+        </div>
+
+        <div id="warning" class="warning"></div>
+      </div>
+
+      <!-- 버튼 / 결과 영역 -->
+      <div class="bottom-bar">
+        <div class="buttons-row">
+          <button id="prevBtn" class="btn-secondary">이전</button>
+          <button id="nextBtn" class="btn-primary">다음 문항</button>
+        </div>
+        <button id="resultBtn" class="btn-result" disabled>
+          검사결과 확인
+        </button>
+        <div id="statusText" class="status-text">
+          모든 문항에 응답하면 결과를 확인할 수 있습니다.
+        </div>
+
+        <div id="result" class="result" style="display:none;">
+          <div class="result-title">나의 RIASEC 점수</div>
+          <div id="scoreList" class="score-list"></div>
+          <div id="topTypes" class="top-types"></div>
+          <div id="typeDetail" class="type-detail"></div>
+        </div>
+
+        <footer>
+          © 2025 RIASEC Self-check. 모바일 단문항 버전.
+        </footer>
+      </div>
+    </div>
+  </div>
+
+ <script>
+    // 고등학생 눈높이에 맞춘 문항
+    const questions = [
+      // R - 현실형
+      { id: "R1", type: "R", text: "나는 손으로 만들고 고치는 활동(공작, 조립 등)을 좋아하는 편이다." },
+      { id: "R2", type: "R", text: "교실 안에 앉아 있는 것보다 운동장이나 야외에서 활동하는 게 더 재미있다." },
+      { id: "R3", type: "R", text: "집이나 학교에서 물건이 망가지면, 먼저 내가 직접 고쳐보려고 한다." },
+      { id: "R4", type: "R", text: "내가 만든 물건이나 작품처럼 눈에 보이는 결과가 남는 활동이 뿌듯하다." },
+      { id: "R5", type: "R", text: "설명만 듣는 것보다 직접 해 보면서 배우는 것이 더 잘 맞는다." },
+
+      // I - 탐구형
+      { id: "I1", type: "I", text: "과학·수학 문제처럼 '왜 그런지' 이유를 파고드는 게 재미있다." },
+      { id: "I2", type: "I", text: "그래프, 표, 데이터 등을 보고 패턴이나 규칙을 찾는 걸 좋아한다." },
+      { id: "I3", type: "I", text: "어려운 문제를 혼자 오래 고민해서 풀어냈을 때 큰 성취감을 느낀다." },
+      { id: "I4", type: "I", text: "새로운 지식(예: 과학, 프로그래밍, 경제 등)에 대해 찾아보고 공부하는 편이다." },
+      { id: "I5", type: "I", text: "설명이 논리적으로 정리되어 있으면 머릿속이 정리되는 느낌이 든다." },
+
+      // A - 예술형
+      { id: "A1", type: "A", text: "그림, 디자인, 영상 제작, 글쓰기, 음악 등 표현하는 활동을 좋아한다." },
+      { id: "A2", type: "A", text: "정해진 틀대로만 하는 것보다, 나만의 아이디어를 자유롭게 내는 걸 선호한다." },
+      { id: "A3", type: "A", text: "색깔, 분위기, 감성 같은 것을 중요한 요소라고 느끼는 편이다." },
+      { id: "A4", type: "A", text: "남들이 잘 안 해 본 방식이나 새로운 스타일을 시도해 보는 것이 즐겁다." },
+      { id: "A5", type: "A", text: "정답이 하나로 딱 정해진 문제보다 여러 가지 답이 나올 수 있는 활동이 좋다." },
+
+      // S - 사회형
+      { id: "S1", type: "S", text: "친구가 고민을 털어놓으면 잘 들어 주고, 도와주려고 하는 편이다." },
+      { id: "S2", type: "S", text: "후배나 친구가 성장하거나 실력이 늘어나는 모습을 보면 기분이 좋다." },
+      { id: "S3", type: "S", text: "혼자 하는 일보다 같이 협력해서 하는 팀 활동이 더 잘 맞는다고 느낀다." },
+      { id: "S4", type: "S", text: "주변 친구들의 기분 변화(기쁨, 짜증, 우울함)를 꽤 잘 알아차리는 편이다." },
+      { id: "S5", type: "S", text: "누군가에게 공부나 기술을 알려 주는 역할(튜터, 멘토 등)을 해보고 싶다." },
+
+      // E - 진취형
+      { id: "E1", type: "E", text: "반장, 동아리 회장처럼 앞에 서는 역할을 해 보고 싶거나 해 본 적이 있다." },
+      { id: "E2", type: "E", text: "목표(성적, 자격증, 대회 입상 등)를 정해 놓고 도전하는 것이 나를 움직이게 한다." },
+      { id: "E3", type: "E", text: "사람들 앞에서 발표하거나 내 의견을 말하는 것이 크게 두렵지 않다." },
+      { id: "E4", type: "E", text: "학교 행사, 동아리 활동 등을 기획하고 이끄는 일에 관심이 있다." },
+      { id: "E5", type: "E", text: "새로운 사람을 만나고, 다양한 사람들과 친해지는 것이 즐겁다." },
+
+      // C - 관습형
+      { id: "C1", type: "C", text: "시간표, 공부 계획표, 체크리스트 등을 만들어 두면 마음이 편하다." },
+      { id: "C2", type: "C", text: "규칙과 약속이 분명한 환경(예: 규칙이 잘 정리된 동아리)이 더 편하다." },
+      { id: "C3", type: "C", text: "노트 정리, 파일·폴더 정리처럼 자료를 깔끔하게 정리하는 편이다." },
+      { id: "C4", type: "C", text: "동아리나 반에서 공지, 신청자 명단, 회비 등 기록을 관리하는 일을 잘할 수 있을 것 같다." },
+      { id: "C5", type: "C", text: "즉흥적으로 움직이기보다 미리 계획을 세우고 그 계획대로 행동하는 편이다." }
+    ];
+
+    const typeLabels = {
+      R: "현실형 (Realistic)",
+      I: "탐구형 (Investigative)",
+      A: "예술형 (Artistic)",
+      S: "사회형 (Social)",
+      E: "진취형 (Enterprising)",
+      C: "관습형 (Conventional)"
+    };
+
+    const typeDescriptions = {
+      R: "현실형(R)은 손과 몸을 써서 직접 만들고 고치는 활동을 좋아합니다. 공학, 기계, 전기·전자, 건설, 스포츠·체육, 실습 위주의 직업과 잘 맞을 수 있습니다.",
+      I: "탐구형(I)은 원리와 이유를 파고드는 것을 좋아하고, 논리적으로 생각하는 데 강점이 있습니다. 과학자, 연구원, 의학·공학·IT 분야, 데이터 분석 관련 진로와 잘 어울릴 수 있습니다.",
+      A: "예술형(A)은 감성과 창의성을 발휘해 표현하는 활동을 좋아합니다. 디자이너, 작가, 영상·음악·공연 예술, 콘텐츠 크리에이터 등의 진로와 연결되기 쉽습니다.",
+      S: "사회형(S)은 사람을 돕고 함께 성장하는 것을 중요하게 여깁니다. 교사, 상담사, 사회복지사, 코치, 간호·보건, 봉사·교육 관련 진로와 잘 맞을 수 있습니다.",
+      E: "진취형(E)은 목표를 세우고 사람들을 이끄는 데에서 에너지를 얻습니다. 경영·경제, 창업, 마케팅·영업, 정치·행정, 조직 리더 역할이 어울릴 수 있습니다.",
+      C: "관습형(C)은 기록·정보·돈 등을 정확하게 관리하고 정리하는 능력이 뛰어납니다. 회계·재무, 행정·사무, 은행·보험, 데이터 관리, 공무원 등 안정적이고 체계적인 직무와 잘 맞을 수 있습니다."
+    };
+
+    let currentIndex = 0;
+    const answers = {};
+
+    const progressLabel = document.getElementById("progressLabel");
+    const progressInner = document.getElementById("progressInner");
+    const typeLabel = document.getElementById("typeLabel");
+    const questionTypeEl = document.getElementById("questionType");
+    const questionTitleEl = document.getElementById("questionTitle");
+    const questionTextEl = document.getElementById("questionText");
+    const scaleRowEl = document.getElementById("scaleRow");
+    const warningEl = document.getElementById("warning");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultBtn = document.getElementById("resultBtn");
+    const statusText = document.getElementById("statusText");
+
+    const resultEl = document.getElementById("result");
+    const scoreListEl = document.getElementById("scoreList");
+    const topTypesEl = document.getElementById("topTypes");
+    const typeDetailEl = document.getElementById("typeDetail");
+
+    function renderQuestion(index) {
+      const q = questions[index];
+      const total = questions.length;
+
+      progressLabel.textContent = `${index + 1} / ${total}`;
+      const percentage = ((index + 1) / total) * 100;
+      progressInner.style.width = `${percentage}%`;
+
+      typeLabel.textContent = `[${q.type}] ${typeLabels[q.type].split(" ")[0]} 문항`;
+      questionTypeEl.textContent = `${q.type}형 - ${typeLabels[q.type]}`;
+      questionTitleEl.textContent = `문항 ${index + 1}`;
+      questionTextEl.textContent = q.text;
+
+      scaleRowEl.innerHTML = "";
+      for (let value = 1; value <= 5; value++) {
+        const option = document.createElement("div");
+        option.className = "scale-option";
+
+        const label = document.createElement("label");
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "answer";
+        input.value = value;
+
+        if (answers[q.id] && parseInt(answers[q.id], 10) === value) {
+          input.checked = true;
+        }
+
+        input.addEventListener("change", () => {
+          answers[q.id] = input.value;
+          warningEl.textContent = "";
+          updateCompletionStatus();
+        });
+
+        const valueText = document.createElement("span");
+        valueText.textContent = value;
+
+        label.appendChild(input);
+        label.appendChild(valueText);
+        option.appendChild(label);
+        scaleRowEl.appendChild(option);
+      }
+
+      prevBtn.disabled = index === 0;
+      if (index === total - 1) {
+        nextBtn.textContent = "마지막 문항";
+      } else {
+        nextBtn.textContent = "다음 문항";
+      }
+
+      warningEl.textContent = "";
+    }
+
+    function allAnswered() {
+      return questions.every((q) => answers[q.id]);
+    }
+
+    function updateCompletionStatus() {
+      if (allAnswered()) {
+        resultBtn.disabled = false;
+        statusText.textContent =
+          "모든 문항 응답 완료! [검사결과 확인] 버튼을 눌러 결과를 볼 수 있습니다.";
+        statusText.classList.add("done");
+      } else {
+        resultBtn.disabled = true;
+        statusText.textContent =
+          "모든 문항에 응답하면 결과를 확인할 수 있습니다.";
+        statusText.classList.remove("done");
+      }
+    }
+
+    function calculateScores() {
+      const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      const counts = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      const unansweredIds = [];
+
+      questions.forEach((q) => {
+        const value = answers[q.id];
+        if (!value) {
+          unansweredIds.push(q.id);
+          return;
+        }
+        const num = parseInt(value, 10);
+        scores[q.type] += num;
+        counts[q.type] += 1;
+      });
+
+      return { scores, counts, unansweredIds };
+    }
+
+    function showResults() {
+      const { scores, counts, unansweredIds } = calculateScores();
+
+      if (unansweredIds.length > 0) {
+        warningEl.textContent = "응답하지 않은 문항이 있습니다. 모든 문항에 체크해 주세요.";
+        return;
+      }
+
+      scoreListEl.innerHTML = "";
+      const maxAverage = 5;
+
+      Object.keys(scores).forEach((type) => {
+        const total = scores[type];
+        const count = counts[type] || 1;
+        const avg = total / count;
+        const percentage = (avg / maxAverage) * 100;
+
+        const item = document.createElement("div");
+        item.className = "score-item";
+        item.innerHTML = `<strong>${type} - ${typeLabels[type]}</strong><br/>평균 점수: ${avg.toFixed(
+          2
+        )}점`;
+
+        const barWrap = document.createElement("div");
+        barWrap.className = "bar-wrap";
+        const barInner = document.createElement("div");
+        barInner.className = "bar-inner";
+        barInner.style.width = `${percentage}%`;
+        barWrap.appendChild(barInner);
+
+        item.appendChild(barWrap);
+        scoreListEl.appendChild(item);
+      });
+
+      const sortedTypes = Object.keys(scores)
+        .map((type) => {
+          const avg = scores[type] / (counts[type] || 1);
+          return { type, avg };
+        })
+        .sort((a, b) => b.avg - a.avg);
+
+      const top = sortedTypes.slice(0, 3);
+      const topText = top
+        .map(
+          (t, idx) =>
+            `${idx + 1}위: <strong>${t.type} - ${typeLabels[t.type]}</strong> (${t.avg.toFixed(
+              2
+            )}점)`
+        )
+        .join("<br/>");
+
+      topTypesEl.innerHTML =
+        "가장 점수가 높은 유형(상위 3개)은 다음과 같습니다:<br/>" + topText;
+
+      const mainType = sortedTypes[0].type;
+      typeDetailEl.innerHTML =
+        `<strong>대표 유형: ${mainType} - ${typeLabels[mainType]}</strong><br/>` +
+        typeDescriptions[mainType];
+
+      resultEl.style.display = "block";
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // 버튼 이벤트
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion(currentIndex);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const q = questions[currentIndex];
+      if (!answers[q.id]) {
+        warningEl.textContent = "이 문항의 점수를 선택해 주세요.";
+        return;
+      }
+
+      if (currentIndex < questions.length - 1) {
+        currentIndex += 1;
+        renderQuestion(currentIndex);
+      } else {
+        warningEl.textContent =
+          "검사가 끝났습니다. 아래 [검사결과 확인] 버튼을 눌러 주세요.";
+        updateCompletionStatus();
+      }
+    });
+
+    resultBtn.addEventListener("click", () => {
+      if (!allAnswered()) {
+        warningEl.textContent = "아직 응답하지 않은 문항이 있습니다.";
+        return;
+      }
+      showResults();
+    });
+
+    // 초기 렌더링
+    renderQuestion(currentIndex);
+    updateCompletionStatus();
+  </script>
+</body>
+</html>
